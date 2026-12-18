@@ -71,7 +71,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The default base image is now `1.30.7-alpine-slim`. nginx versions older than
+- The default base image is now `1.30.9-alpine-slim`. nginx versions older than
   `1.25.1` are no longer built.
 - Structured logging is configured across all server definitions, and the log
   format includes the `X-Forwarded-For` value.
@@ -98,6 +98,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Updated the nginx base image to `1.30.9-alpine-slim`, which fixes the
+  December 2026 nginx vulnerabilities CVE-2026-132779, CVE-2026-137663,
+  CVE-2026-141128, CVE-2026-141132, CVE-2026-141133, CVE-2026-141135 and
+  CVE-2026-141138.
 - Updated the nginx base image to `1.30.7-alpine-slim`, which fixes the
   November 2026 nginx vulnerabilities, including the HTTP/2 flaws
   CVE-2026-123007 and CVE-2026-123633.
