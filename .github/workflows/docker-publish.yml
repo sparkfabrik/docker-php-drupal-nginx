@@ -9,21 +9,6 @@ env:
   IMAGE_NAME: docker-php-drupal-nginx
   TAG_D8: d8
   TAG_D8_RL: d8-rootless
-  # Single source of truth for the nginx base versions built across every job.
-  # Add or remove a version here and the test, build and merge matrices follow.
-  NGINX_TAGS: >-
-    [
-      "1.30.9-alpine-slim",
-      "1.30.7-alpine-slim",
-      "1.30.3-alpine-slim",
-      "1.30.2-alpine-slim",
-      "1.26.0-alpine-slim",
-      "1.25.5-alpine-slim",
-      "1.25.3-alpine-slim",
-      "1.25.1-alpine-slim"
-    ]
-  # The version whose images also receive the rolling :d8 / :d8-rootless tags.
-  PRIMARY_TAG: "1.30.9-alpine-slim"
 
 # Least-privilege token: read the repo for checkout, push images to GHCR.
 permissions:
@@ -35,13 +20,24 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tags: ${{ steps.set.outputs.tags }}
+      primary: ${{ steps.set.outputs.primary }}
     steps:
+      - uses: actions/checkout@v6
+
       - id: set
-        # The `env` context is not available to `strategy.matrix` expressions, so
-        # surface NGINX_TAGS as a job output that downstream matrices can read.
+        # nginx-versions.json is the single source of truth for the nginx base
+        # versions: "tags" drives the test, build and merge matrices, and
+        # "primary" is the version that also gets the rolling :d8 / :d8-rootless
+        # tags. It must be one of "tags".
         run: |
-          TAGS=$(jq -c . <<< "${NGINX_TAGS}")
+          TAGS=$(jq -c '.tags' nginx-versions.json)
+          PRIMARY=$(jq -r '.primary' nginx-versions.json)
+          if ! jq -e --arg p "${PRIMARY}" '.tags | index($p)' nginx-versions.json >/dev/null; then
+            echo "nginx-versions.json: primary ${PRIMARY} is not in tags" >&2
+            exit 1
+          fi
           echo "tags=${TAGS}" >> "$GITHUB_OUTPUT"
+          echo "primary=${PRIMARY}" >> "$GITHUB_OUTPUT"
 
   test:
     needs: prepare
@@ -212,7 +208,7 @@ jobs:
           docker buildx imagetools create -t "${IMAGE_ID}:${TAG}" "${refs[@]}"
 
           # Rolling tag from the primary version: :d8 / :d8-rootless
-          if [ "${{ matrix.version }}" = "${PRIMARY_TAG}" ]; then
+          if [ "${{ matrix.version }}" = "${{ needs.prepare.outputs.primary }}" ]; then
             ROLLING="${TAG_D8}"
             if [ "${{ matrix.flavour }}" = "-rootless" ]; then
               ROLLING="${TAG_D8_RL}"

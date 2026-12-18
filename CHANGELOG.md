@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The published nginx base versions and the version that gets the rolling
+  `:d8` / `:d8-rootless` tags are listed in `nginx-versions.json` instead of
+  the workflow.
 - `NGINX_FORBIDDEN_LOCATIONS_EXIT_CODE` defaults to `403` instead of `200`.
 
 ### Added

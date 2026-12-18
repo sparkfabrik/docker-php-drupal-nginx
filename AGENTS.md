@@ -60,11 +60,11 @@ The set of base versions built locally lives in `IMAGE_TAGS` at the top of the
   add an entry to the `[Unreleased]` section of `CHANGELOG.md`.
 - **Two flavours per version:** `:<version>.d8` (root) and
   `:<version>.d8-rootless` (user `1001`), selected by the `user` build-arg.
-- **CI version list is the single source of truth.** The published versions are
-  defined once in the `NGINX_TAGS` env variable in
-  `.github/workflows/docker-publish.yml`; `PRIMARY_TAG` selects the version that
-  also gets the rolling `:d8` / `:d8-rootless` tags. Keep `IMAGE_TAGS` in the
-  `Makefile` aligned with `NGINX_TAGS` when changing the supported set.
+- **`nginx-versions.json` is the single source of truth.** Its `tags` list the
+  published versions, and `primary` selects the version that also gets the
+  rolling `:d8` / `:d8-rootless` tags; it must be one of `tags`. The
+  `docker-publish.yml` workflow reads the file. Keep `IMAGE_TAGS` in the
+  `Makefile` aligned with `tags` when changing the supported set.
 
 ## Code Style
 
@@ -135,7 +135,7 @@ branch; pull requests run the `prepare` and `test` jobs.
 `.github/workflows/docker-publish.yml` is the source of truth; read it for the
 exact steps. The pipeline is four jobs:
 
-- `prepare` — surface `NGINX_TAGS` as a job output the matrices read via `fromJSON`.
+- `prepare` — read `nginx-versions.json` and surface `tags` and `primary` as job outputs the matrices read via `fromJSON`.
 - `test` — build each version × flavour natively (amd64, `--load`) and run `tests.sh`.
 - `build` — build each version × flavour × arch on native runners and push by digest.
 - `merge` — assemble the per-arch digests into the final multi-arch manifests.
@@ -162,7 +162,7 @@ State-changing or outward-facing:
 - `git push`, opening or editing pull requests
 - `docker push`, `docker buildx build --push`
 - Editing `.github/workflows/*` (affects published images)
-- Bumping the nginx base version (`NGINX_TAGS` / `IMAGE_TAGS` / `PRIMARY_TAG`)
+- Bumping the nginx base version (`nginx-versions.json` / `IMAGE_TAGS`)
 
 ### Destructive (never run)
 
@@ -178,7 +178,7 @@ State-changing or outward-facing:
   silent failure in this repo.
 - Document new env variables in `README.md` and under `[Unreleased]` in
   `CHANGELOG.md`.
-- Keep `IMAGE_TAGS` (Makefile) and `NGINX_TAGS` (workflow) aligned.
+- Keep `IMAGE_TAGS` (Makefile) and `tags` in `nginx-versions.json` aligned.
 - Verify the latest nginx version against the registry before bumping — never
   assume it from memory.
 - Build and test only in Docker via `make`; run `make shellcheck` before
