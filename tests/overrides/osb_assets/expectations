@@ -1,2 +1,2 @@
 FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
-REGEX_TO_FIND=^location ~\* /sites/default/files/(css|js|languages)/(\.\*) {
+REGEX_TO_FIND=^location @osbLocalePublic {
