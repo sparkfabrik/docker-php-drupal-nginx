@@ -1,0 +1,12 @@
+FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
+REGEX_TO_FIND=^location ~\* /sites/default/files/languages/(\[^/\]+.\.js)\$ {
+FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
+REGEX_TO_FIND=set \$bucket_base_url http://some-host.com/bucket/assets;
+FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
+REGEX_TO_FIND=proxy_pass \$bucket_base_url/\$osb_locale_file
+FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
+REGEX_TO_FIND=error_page 500 502 503 504 404 403 = @osbLocalePublic;
+FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
+REGEX_TO_FIND=^location @osbLocalePublic {
+FILE_TO_SEARCH=/etc/nginx/conf.d/fragments/010-osb-lazy-assets-over-s3.conf
+REGEX_TO_FIND=proxy_pass http://some-host.com/bucket/public/\$osb_locale_file

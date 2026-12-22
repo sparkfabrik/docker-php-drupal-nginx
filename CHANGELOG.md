@@ -86,6 +86,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- With `NGINX_ASSETS_STREAM_OVER_S3=1`, the locale JavaScript translation files
+  (`languages/*.js`) are served from the assets path in the bucket, then from
+  the public path, then by Drupal.
 - Rootless image failing to start because newer nginx base images moved the pid
   directive to `/run/nginx.pid`; the pid rewrite now matches it regardless of
   path.
