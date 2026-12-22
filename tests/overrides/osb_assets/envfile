@@ -4,3 +4,4 @@ NGINX_DEFAULT_ROOT=/var/www/html/folder
 NGINX_OSB_BUCKET=http://some-host.com/bucket
 NGINX_OSB_PUBLIC_PATH=/public
 NGINX_ASSETS_STREAM_OVER_S3=1
+NGINX_OSB_ASSETS_PATH=/assets
