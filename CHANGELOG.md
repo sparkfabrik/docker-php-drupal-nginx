@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the workflow.
 - `NGINX_FORBIDDEN_LOCATIONS_EXIT_CODE` defaults to `403` instead of `200`.
 
+### Removed
+
+- **Breaking:** The `1.25.1`, `1.25.3`, `1.30.2`, `1.30.3` and `1.30.7`
+  `alpine-slim` base versions are no longer built. Tags already published are
+  not deleted.
+
 ### Added
 
 - Optional redirect (`301`) of a request path containing encoded newlines

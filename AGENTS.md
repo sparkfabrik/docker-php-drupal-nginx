@@ -65,6 +65,9 @@ The set of base versions built locally lives in `IMAGE_TAGS` at the top of the
   rolling `:d8` / `:d8-rootless` tags; it must be one of `tags`. The
   `docker-publish.yml` workflow reads the file. Keep `IMAGE_TAGS` in the
   `Makefile` aligned with `tags` when changing the supported set.
+- **One patch release per minor.** `tags` lists only the latest patch of each
+  nginx minor. When you add a patch, remove the previous one. Tags already on
+  GHCR are not deleted.
 
 ## Code Style
 
